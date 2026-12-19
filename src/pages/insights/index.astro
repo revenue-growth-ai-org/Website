@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = [
+  { slug: 'build-vs-buy-ai-agents-revops', date: 'October 22, 2026', iso: '2026-10-22', title: 'Build vs buy AI agents for RevOps: the agents are the easy part', summary: 'The hard part is the safe AWS setup: IAM roles, permission boundaries, encryption, audit logs, and keeping it pinned after launch.' },
+  { slug: 'gtm-engineer-vs-agency-vs-full-time', date: 'October 6, 2026', iso: '2026-10-06', title: 'GTM engineer vs agency vs full-time hire: who ships what', summary: 'Hire full-time when you have the time to recruit and a clean system to hand them. Use an agency when you want outbound volume and are fine renting it.' },
+  { slug: 'cuban-custom-revops-embed', date: 'September 20, 2026', iso: '2026-09-20', title: 'Cuban Is Right About Custom. Wrong About Who Does It for RevOps.', summary: 'Mark Cuban said: “Software is dead because everything’s gonna be customized to your unique utilization.” He’s naming a real problem. Most GTM software ignores it.' },
+  { slug: 'fractional-ai-gtm-embed', date: 'September 14, 2026', iso: '2026-09-14', title: 'Fractional AI GTM engineer: 6-month embed', summary: 'What’s missing is a third path: a fractional AI GTM / RevOps embed that fixes the foundation before anyone ships agents.' },
+  { slug: 'per-task-automation-billing', date: 'September 7, 2026', iso: '2026-09-07', title: 'Per-task automation billing doesn’t scale', summary: 'Your automation bill is a metering problem, not a plan problem. Tasks, credits, and executions all scale with event volume.' },
+  { slug: 'grok-bot-for-business', date: 'August 24, 2026', iso: '2026-08-24', title: 'Grok Bot for business, OpenClaw for enterprise, and Hermes for business', summary: 'People searching Grok Bot for business, OpenClaw for enterprise, or Hermes for business want an autonomous agent that does real work. Not another chatbot.' },
+];
+---
+<BaseLayout
+  title="Insights | Revenue-Growth.ai"
+  description="Six-month AI GTM / RevOps embed — cleanup, process, then agents. Platform included when it fits. Notes from the embed, not a platform catalog."
+  ogDescription="Six-month AI GTM / RevOps embed — cleanup, process, then agents. Platform included when it fits."
+  canonical="https://www.revenue-growth.ai/insights/"
+>
+  <section class="page-hero band-dark" aria-labelledby="insights-h1">
+    <div class="container">
+      <p class="eyebrow">Insights</p>
+      <h1 id="insights-h1">Insights</h1>
+      <p class="lead">Six-month AI GTM / RevOps embed — cleanup, process, then agents. Platform included when it fits.</p>
+    </div>
+  </section>
+  <section class="section band-light" aria-label="Insights articles">
+    <div class="container">
+      <ul class="insight-list">
+        {posts.map((p) => (
+          <li>
+            <a class="card" href={"/insights/" + p.slug + "/"}>
+              <div class="date"><time datetime={p.iso}>{p.date}</time></div>
+              <h2>{p.title}</h2>
+              <p>{p.summary}</p>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <section class="section band-dark" aria-labelledby="insights-cta">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="insights-cta">Book a working session</h2>
+          <p>Bring one painful revenue workflow. We'll show you how it would run in your AWS account.</p>
+        </div>
+        <a href="https://www.revenue-growth.ai/#book-a-working-session" class="btn btn-on-dark">Book a working session</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

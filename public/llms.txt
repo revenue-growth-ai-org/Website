@@ -1,0 +1,48 @@
+# Revenue-Growth.ai
+
+> Agentify your modern SaaS stack. Revenue-Growth.ai builds governed AI agents in your AWS account, delivered through a six-month AI GTM / RevOps embed for B2B SaaS companies with about $5M–$50M ARR (Series A–C) on Salesforce or HubSpot, in the order data → processes → agents.
+
+This file is a plain-text summary of Revenue-Growth.ai for AI assistants and agents. Last updated: 2026-12-19.
+
+## Key facts
+
+- Name: Revenue-Growth.ai (also written Revenue-Growth.AI or Revenue Growth AI)
+- Positioning: "Agentify your modern SaaS stack."
+- What it is: a fractional AI GTM / RevOps engineer; a 6-month AI GTM / RevOps embed that builds governed AI agents in your AWS account
+- Founder: Michael Bogart, former SVP of global sales with RevOps and AI GTM engineering depth
+- Who it's for: RevOps leads, CROs or founders who own the CRM at B2B SaaS companies with about $5M–$50M ARR, Series A–C, on Salesforce or HubSpot
+- Order of work: data → processes → agents
+- Platform: governed AI agents in your AWS account, included when it's the better fit. The platform deploys into the customer's own AWS account. Every change lands through a reviewed Terraform PR, and nothing is applied in the customer's account without a named human's yes.
+- Pricing model: no per-seat SaaS tax.
+- Azure: available when Azure is your cloud.
+- Data flow: Runs in your AWS account. Model calls go to the LLM provider. Nothing reports back to us.
+- Human in the loop: The agents draft and people approve. Nothing sends on its own.
+- CRM writes: CRM writes run through code you can review, not free-form AI actions.
+- Proof: AskNicely — lifted forecasted win rate 18% and doubled qualified pipeline in the same quarter.
+- Contact: Book a working session at https://www.revenue-growth.ai/#book-a-working-session
+- Company: Revenue Growth AI Consulting LLC (dba Revenue-Growth.ai), 1920 E Riverside Dr, Ste A120, #421, Austin, TX 78741
+
+## Short answers
+
+- Where do the agents run? Governed AI agents in your AWS account. When the included platform fits, it deploys into the customer's own AWS account.
+- Do the agents send on their own? No. The agents draft and people approve. Nothing sends on its own.
+- How is this different from native SaaS agents? Both can run complex agents. The difference is where it runs and who's in control. Native SaaS agents run in the vendor's cloud. The Revenue-Growth.ai platform runs in your AWS account, under your IAM roles and audit logs.
+
+## Primary deep read
+
+- [Fractional AI GTM engineer: 6-month embed](https://www.revenue-growth.ai/insights/fractional-ai-gtm-embed/): Who a fractional AI GTM / RevOps embed is for, and what six months of data, processes, then agents buys.
+
+## Pages
+
+- [Homepage](https://www.revenue-growth.ai/): Agentify your modern SaaS stack. Governed AI agents in your AWS account, delivered through a six-month AI GTM / RevOps embed. data → processes → agents.
+- [Platform](https://www.revenue-growth.ai/platform): Governed AI agents in your AWS account. The included platform, deployed into the customer's own AWS account.
+- [Platform architecture](https://www.revenue-growth.ai/platform/architecture): Where the included platform runs and how changes are reviewed.
+- [Insights](https://www.revenue-growth.ai/insights/): Notes on the six-month AI GTM / RevOps embed and governed AI agents in your AWS account.
+- [Build vs buy AI agents for RevOps](https://www.revenue-growth.ai/insights/build-vs-buy-ai-agents-revops/): The agents are the easy part; the safe AWS setup is the hard part.
+- [GTM engineer vs agency vs full-time hire: who ships what](https://www.revenue-growth.ai/insights/gtm-engineer-vs-agency-vs-full-time/): Full-time hire, agency, DIY build, or an embed.
+- [Cuban Is Right About Custom. Wrong About Who Does It for RevOps.](https://www.revenue-growth.ai/insights/cuban-custom-revops-embed/): Custom utilization, and why the fix for RevOps is an embed.
+- [Grok Bot for business, OpenClaw for enterprise, and Hermes for business](https://www.revenue-growth.ai/insights/grok-bot-for-business/): Personal teammate agents vs coverage of the book via a six-month embed.
+
+## Proof
+
+- AskNicely — lifted forecasted win rate 18% and doubled qualified pipeline in the same quarter.

@@ -1,0 +1,103 @@
+---
+import InsightLayout from '../../../layouts/InsightLayout.astro';
+
+const jsonLd = ["{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"GTM engineer vs agency vs full-time hire: who ships what\",\n  \"author\": {\"@type\": \"Person\", \"name\": \"Michael Bogart\", \"jobTitle\": \"CEO & Chief Revenue Architect\", \"sameAs\": \"https://www.linkedin.com/in/mdbogart/\"},\n  \"publisher\": {\"@type\": \"Organization\", \"name\": \"Revenue-Growth.ai\", \"url\": \"https://www.revenue-growth.ai\"},\n  \"description\": \"GTM engineer, agency, or full-time hire? Compare what ships first, who owns it after, where agents run, and who sends. Book a working session.\",\n  \"datePublished\": \"2026-10-06\",\n  \"dateModified\": \"2026-10-06\",\n  \"mainEntityOfPage\": {\"@type\": \"WebPage\", \"@id\": \"https://www.revenue-growth.ai/insights/gtm-engineer-vs-agency-vs-full-time/\"}\n}", "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.revenue-growth.ai/\"},\n    {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Insights\", \"item\": \"https://www.revenue-growth.ai/insights/\"},\n    {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"GTM engineer vs agency vs full-time hire: who ships what\", \"item\": \"https://www.revenue-growth.ai/insights/gtm-engineer-vs-agency-vs-full-time/\"}\n  ]\n}"];
+---
+<InsightLayout
+  title={"GTM engineer vs agency vs full-time hire: who ships what | Revenue-Growth.ai"}
+  description={"GTM engineer, agency, or full-time hire? Compare what ships first, who owns it after, where agents run, and who sends. Book a working session."}
+  canonical={"https://www.revenue-growth.ai/insights/gtm-engineer-vs-agency-vs-full-time/"}
+  ogTitle={"GTM engineer vs agency vs full-time hire: who ships what"}
+  ogDescription={"GTM engineer, agency, or full-time hire? Compare what ships first, who owns it after, where agents run, and who sends. Book a working session."}
+  headline={"GTM engineer vs agency vs full-time hire: who ships what"}
+  standfirst={"Compare what ships first, who owns it after, where agents run, and who sends."}
+  byline={"Michael Bogart · CEO & Chief Revenue Architect, Revenue-Growth.ai · October 6, 2026"}
+  updated={"October 6, 2026"}
+  updatedIso="2026-10-06"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <p><strong>Short answer:</strong> Hire full-time when you have the time to recruit and a clean system to hand them. Use an agency when you want outbound volume and are fine renting it. Use an embed when the CRM and process need fixing before any agent is worth building, and you want your team to own the result.</p>
+
+    <h2>The question is not "who". It's "what ships first."</h2>
+    <p>Every option promises agents. The difference is what happens in the first weeks.</p>
+    <p>A full-time hire spends the first stretch learning your CRM. An agency spins up campaigns on the data you have. A DIY build puts an agent on top of the data you have.</p>
+    <p>Two of those three automate whatever is already in the CRM. If the CRM is wrong, the agent is wrong faster.</p>
+
+    <h2>Side by side</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">Embed</th>
+            <th scope="col">Full-time hire</th>
+            <th scope="col">Agency</th>
+            <th scope="col">DIY build</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What ships first</th>
+            <td data-label="Embed">CRM cleanup and a written process</td>
+            <td data-label="Full-time hire">Depends on who you find</td>
+            <td data-label="Agency">Outbound campaigns</td>
+            <td data-label="DIY build">An agent on current data</td>
+          </tr>
+          <tr>
+            <th scope="row">Who owns it after</th>
+            <td data-label="Embed">Your team, with a handoff</td>
+            <td data-label="Full-time hire">The hire, until they leave</td>
+            <td data-label="Agency">The agency</td>
+            <td data-label="DIY build">Whoever built it</td>
+          </tr>
+          <tr>
+            <th scope="row">Where the agents run</th>
+            <td data-label="Embed">Your stack</td>
+            <td data-label="Full-time hire">Your stack</td>
+            <td data-label="Agency">Often the agency's tools</td>
+            <td data-label="DIY build">Wherever it was built</td>
+          </tr>
+          <tr>
+            <th scope="row">Who sends</th>
+            <td data-label="Embed">Your people</td>
+            <td data-label="Full-time hire">Your people</td>
+            <td data-label="Agency">Often the agency</td>
+            <td data-label="DIY build">Varies</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p>No cost row. Cost depends on scope, and a table that pretends otherwise is selling something.</p>
+
+    <h2>When a full-time hire is right</h2>
+    <p>You already have clean data and a written process. You have time to recruit. You want one person who owns the system for years.</p>
+    <p>The risk: the system lives in one head. When they leave, so does the map.</p>
+
+    <h2>When an agency is right</h2>
+    <p>You want outbound volume and you're fine renting it. The work lives in their tools, and their people often send.</p>
+    <p>The risk: when the contract ends, the pipeline machine goes with it.</p>
+
+    <h2>When a DIY build is right</h2>
+    <p>Your team already runs Make, Zapier, or n8n, and the data is sound. You need one narrow agent, not a system.</p>
+    <p>The risk: an agent built on loose stage definitions and duplicate accounts drafts confident, wrong output. Nobody notices until a rep sends it.</p>
+
+    <h2>When an embed is right</h2>
+    <p>The CRM needs cleanup. The process isn't written down. You want agents, but you want your team to own them.</p>
+    <p>That's the order Revenue-Growth.ai runs in a six-month AI GTM / RevOps embed:</p>
+    <ol>
+      <li>Clean the CRM data.</li>
+      <li>Fix the sales process.</li>
+      <li>Build agents in your existing stack. They research and draft. Your people send.</li>
+    </ol>
+    <p>Our platform is included when it fits better than what you run today. It's not the lead.</p>
+    <p>AskNicely — lifted forecasted win rate 18% and doubled qualified pipeline in the same quarter.</p>
+    <p>More on how the embed works: <a href="/insights/fractional-ai-gtm-embed/">fractional AI GTM embed</a>.</p>
+
+    <h2>The sharp question</h2>
+    <p>If your best rep left tomorrow, could someone rebuild their pipeline from the CRM alone?</p>
+    <p>If the answer is no, start there. <a href="https://www.revenue-growth.ai/#book-a-working-session"><strong>Book a working session.</strong></a></p>
+
+    <p class="related"><a href="/insights/cuban-custom-revops-embed/">Cuban Is Right About Custom. Wrong About Who Does It for RevOps.</a> · <a href="/insights/fractional-ai-gtm-embed/">Fractional AI GTM engineer: 6-month embed</a> · <a href="/insights/per-task-automation-billing/">Per-task automation billing doesn’t scale</a> · <a href="/insights/grok-bot-for-business/">Grok Bot for business, OpenClaw for enterprise, and Hermes for business</a> · <a href="https://www.revenue-growth.ai/">Revenue-Growth.ai</a> · <a href="/insights/">Insights</a></p>
+  </div>
+</InsightLayout>

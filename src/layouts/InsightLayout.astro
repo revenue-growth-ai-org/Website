@@ -1,0 +1,52 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  headline: string;
+  standfirst?: string;
+  answerFirst?: string;
+  byline: string;
+  updated: string;
+  updatedIso: string;
+  jsonLd?: string[];
+}
+const { title, description, canonical, ogTitle, ogDescription, headline, standfirst, answerFirst, byline, updated, updatedIso, jsonLd = [] } = Astro.props;
+---
+<BaseLayout
+  title={title}
+  description={description}
+  canonical={canonical}
+  ogTitle={ogTitle}
+  ogDescription={ogDescription}
+  ogType="article"
+  jsonLd={jsonLd}
+>
+  <Fragment slot="head"><meta name="author" content="Michael Bogart"></Fragment>
+  <div class="article-hero band-dark">
+    <div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/">Home</a><span aria-hidden="true">/</span><a href="/insights/">Insights</a>
+      </nav>
+      <p class="eyebrow">Insights</p>
+      <h1>{headline}</h1>
+      {answerFirst && <p class="answer-first">{answerFirst}</p>}
+      {standfirst && <p class="standfirst">{standfirst}</p>}
+      <p class="byline">{byline} · Updated <time datetime={updatedIso}>{updated}</time></p>
+    </div>
+  </div>
+  <article class="article-body">
+    <slot />
+    <div class="wrap">
+      <div class="cta-block band-dark">
+        <h2>Book a working session</h2>
+        <p>Six-month AI GTM / RevOps embed — data, processes, then agents. Governed AI agents in your AWS account, included when it fits.</p>
+        <a class="btn btn-on-dark" href="https://www.revenue-growth.ai/#book-a-working-session">Book a working session</a>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

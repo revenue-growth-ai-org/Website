@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const BOOK = 'https://www.revenue-growth.ai/#book-a-working-session';
+const description = 'Trust-boundary overview: runs in your AWS account, on your IAM roles, with your audit trail. Azure is available when Azure is your cloud.';
+---
+<BaseLayout
+  title="Platform Architecture | Revenue-Growth.ai"
+  description={description}
+  canonical="https://www.revenue-growth.ai/platform/architecture"
+>
+  <section class="page-hero band-dark" aria-labelledby="arch-h1">
+    <div class="container">
+      <p class="eyebrow">Platform · Architecture</p>
+      <h1 id="arch-h1">Trust boundary inside your cloud account.</h1>
+      <p class="lead">Where the included platform runs when it’s in scope, and how changes are reviewed. Revenue-Growth.ai leads with the 6-month AI GTM / RevOps embed — data, processes, then agents. <a href="/platform">Read the platform overview →</a></p>
+      <p class="lead">Serious platform engineering inside your cloud account — not a thin wrapper.</p>
+      <div class="hero-actions">
+        <a href={BOOK} class="btn btn-on-dark">Book a working session</a>
+        <a href="/platform" class="text-link on-dark">Read platform →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-light" aria-labelledby="arch-path">
+    <div class="container">
+      <div class="rail"><span class="idx">01</span><span>Data path</span></div>
+      <div class="prose">
+        <h2 id="arch-path">High-level data path</h2>
+        <p>Internet → ALB → Orchestrator → Agents · inside Customer AWS / VPC / private subnets.</p>
+        <p>Outbound via NAT to Anthropic &amp; SaaS · PrivateLink to Secrets Manager / SSM.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-light alt" aria-labelledby="arch-boundary">
+    <div class="container">
+      <div class="rail"><span class="idx">02</span><span>Trust boundary</span></div>
+      <div class="prose">
+        <h2 id="arch-boundary">Runs in your account. Your trust boundary.</h2>
+        <p>Summarized for buyers. Implementation stays in your account.</p>
+      </div>
+      <div class="card-grid">
+        <div class="card"><h3>Customer cloud</h3><p>Runs in the customer’s AWS account. Azure is available when that’s their cloud. The trust boundary is their account — private subnets, ALB ingress, PrivateLink to AWS APIs.</p></div>
+        <div class="card"><h3>Ingress paths</h3><p>Webhook path for event-driven work, plus an optional scheduled-scan path. Pattern examples only — not a live warranty of any one SaaS connector.</p></div>
+        <div class="card"><h3>Outbound LLM &amp; SaaS</h3><p>LLM calls go outbound over TLS to Anthropic. SaaS API calls go outbound from agents. Secrets live in the customer’s Secrets Manager / SSM.</p></div>
+        <div class="card"><h3>Operator MCP</h3><p>Plan first. Never auto-apply. The thin operator control plane wraps existing ops scripts; you confirm every apply and destroy.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-light" aria-labelledby="arch-operator">
+    <div class="container">
+      <div class="rail"><span class="idx">03</span><span>Operator control</span></div>
+      <div class="prose">
+        <h2 id="arch-operator">PLAN FIRST · never auto-apply</h2>
+        <p>Human-gated operator MCP for Claude Desktop and Claude Code. Plans and manages the included platform in your AWS account by wrapping our existing ops scripts. You confirm every apply.</p>
+        <p>Every change lands through a reviewed Terraform PR, and nothing is applied in your account without a named human’s yes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark" aria-labelledby="arch-cta">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="arch-cta">Start with a working session</h2>
+          <p>First call diagnoses CRM + process — then agents. Not a product demo. Not an install.</p>
+        </div>
+        <a href={BOOK} class="btn btn-on-dark">Book a working session</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,97 @@
+---
+import InsightLayout from '../../../layouts/InsightLayout.astro';
+
+const jsonLd = ["{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"Per-task automation billing doesn’t scale\",\n  \"author\": {\"@type\": \"Person\", \"name\": \"Michael Bogart\", \"jobTitle\": \"CEO & Chief Revenue Architect\", \"sameAs\": \"https://www.linkedin.com/in/mdbogart/\"},\n  \"publisher\": {\"@type\": \"Organization\", \"name\": \"Revenue-Growth.ai\", \"url\": \"https://www.revenue-growth.ai\"},\n  \"description\": \"Why Make, Zapier, and n8n Cloud bills track CRM event volume — and why the path out is a six-month embed (data → processes → agents), with capacity-based runtime included when it fits.\",\n  \"datePublished\": \"2026-09-07\",\n  \"dateModified\": \"2026-09-21\",\n  \"mainEntityOfPage\": {\"@type\": \"WebPage\", \"@id\": \"https://www.revenue-growth.ai/insights/per-task-automation-billing/\"}\n}", "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.revenue-growth.ai/\"},\n    {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Insights\", \"item\": \"https://www.revenue-growth.ai/insights/\"},\n    {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Per-task automation billing doesn’t scale\", \"item\": \"https://www.revenue-growth.ai/insights/per-task-automation-billing/\"}\n  ]\n}"];
+---
+<InsightLayout
+  title={"Per-task automation billing doesn’t scale | Revenue-Growth.ai"}
+  description={"Why Make, Zapier, and n8n Cloud bills track CRM event volume — and why the path out is a six-month embed (data → processes → agents), with capacity-based runtime included when it fits."}
+  canonical={"https://www.revenue-growth.ai/insights/per-task-automation-billing/"}
+  ogTitle={"Per-task automation billing doesn’t scale"}
+  ogDescription={"Why Make, Zapier, and n8n Cloud bills track CRM event volume — and why the path out is a six-month embed (data → processes → agents), with capacity-based runtime included when it fits."}
+  headline={"Per-task automation billing doesn’t scale"}
+  standfirst={"Flat monthly infra vs. Make / Zapier / n8n per-operation meters"}
+  byline={"Michael Bogart · CEO & Chief Revenue Architect, Revenue-Growth.ai · September 7, 2026"}
+  updated={"September 21, 2026"}
+  updatedIso="2026-09-21"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <p>Answer first: the invoice is a metering problem, but we are not an AWS/ECS metering shop. The path out is a six-month AI GTM / RevOps embed — data → processes → agents. Capacity-based runtime is how the meter changes once the foundation can hold a truth. Platform included when it fits.</p>
+    <p>If you run RevOps or own the automation stack at a Series A–C SaaS shop, you already know the pattern.</p>
+    <p>Event volume in Salesforce or HubSpot climbs. Enrichment, stage syncs, and outbound research fire more often. The automation invoice climbs with it.</p>
+    <p>This is usually not a “wrong plan” problem. It is a metering problem — and metering is the symptom, not the offer.</p>
+
+    <h2>What the meter actually counts</h2>
+    <p>The major orchestration tools do not bill the same unit. They bill the same shape.</p>
+    <p>Zapier bills tasks. A task is a successful action step in a third-party app. Triggers, filters, and paths do not count. Every completed write, update, or lookup still does. A five-action Zap run 10,000 times is 50,000 tasks — before you touch AI steps or branching complexity elsewhere in the stack.</p>
+    <p>Make bills credits (the unit formerly called operations). For standard modules, one module run is roughly one credit. Triggers, filters, and routers generally count. Iterators and paginated loops consume one credit per record. Native AI and code modules consume more than one credit per run. Complexity and volume both move the needle.</p>
+    <p>n8n (cloud) bills executions: one full workflow run equals one charge, regardless of node count. Self-hosted n8n removes the SaaS meter and replaces it with your own compute, storage, and ops cost. The unit changes. The need for a unit does not.</p>
+    <p>Different labels. Same cost function for high-volume CRM automation:</p>
+    <p><code>monthly automation cost ≈ event volume × billable units per run × price per unit</code></p>
+    <p>When opportunity updates, lifecycle transitions, and research callbacks scale, that product scales. You are not buying a larger feature set. You are buying more of the meter.</p>
+
+    <h2>Why “just upgrade the plan” fails</h2>
+    <p>Plan tiers buy you a larger bucket of the same unit.</p>
+    <p>That helps until:</p>
+    <ul>
+      <li>A single scenario adds steps (each step multiplies units per run on task/credit meters)</li>
+      <li>An iterator fans out across a list (Make: per-record credits)</li>
+      <li>You wire AI modules into the path (variable credit burn on Make; extra tasks or external API cost elsewhere)</li>
+      <li>Marketing or sales ops turns up webhook / polling frequency</li>
+    </ul>
+    <p>None of that requires a new product decision. It requires more of the existing meter. Finance sees a line item that tracks pipeline activity instead of capacity.</p>
+    <p>If you can read a Terraform plan, this should feel familiar: you already separate control plane cost from data plane volume in AWS. Per-task automation SaaS collapses them. Volume is the bill.</p>
+
+    <h2>The capacity model</h2>
+    <p>There is another way to pay for the same class of work — CRM workflows, forecasting jobs, churn / expansion agents, outbound research — without a vendor task or credit counter attached to each CRM event.</p>
+    <p>Run the agents as compute in your account:</p>
+    <ul>
+      <li>LangGraph + Claude Sonnet agents</li>
+      <li>ECS Fargate tasks inside your private VPC</li>
+      <li>Provisioned with one Terraform apply (~22–29 minutes on a typical first deploy)</li>
+      <li>Data stays in your AWS account</li>
+    </ul>
+    <p>The bill you watch is AWS capacity: CPU, memory, egress, model API usage you configure. It is not a Make credit or a Zapier task minted per Salesforce update.</p>
+    <p>That is the mechanism, not a slogan.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th>What scales the bill</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Zapier tasks</td>
+            <td>Successful action steps × runs</td>
+          </tr>
+          <tr>
+            <td>Make credits</td>
+            <td>Module runs (and extras for iterators / AI / code) × volume</td>
+          </tr>
+          <tr>
+            <td>n8n Cloud</td>
+            <td>Workflow executions × volume</td>
+          </tr>
+          <tr>
+            <td>Your AWS capacity</td>
+            <td>Provisioned Fargate / related infra (+ model usage), not a per-CRM-event orchestration tax</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p>“The control of DIY. The speed of SaaS. Runs in your AWS account, on your IAM roles, with your audit trail.”</p>
+    <p>The true alternative for teams that outgrow click-ops orchestration is not a cheaper task pack. It is owning the runtime: same class of agentic workflows, metered like infra.</p>
+
+    <h2>Who this is for</h2>
+    <p>You are a RevOps Director or an Engineering Lead who can read a Terraform plan.</p>
+    <p>You already run Make, Zapier, n8n, or a homegrown glue layer. You have hit the wall where the per-operation (or per-credit / per-task / per-execution) bill tracks event volume. You are actively looking at what to switch to — not whether the pain is real.</p>
+    <p>If that is you, the decision frame is narrow:</p>
+    <p>Is automation cost a function of how often the workflow fires, or of how much compute you reserved?</p>
+    <p>If it is the first, growth taxes you twice: once in CRM volume, again on the automation meter.</p>
+
+    <p class="related"><a href="/insights/grok-bot-for-business/">Grok Bot for business, OpenClaw for enterprise, and Hermes for business</a> · <a href="https://www.revenue-growth.ai/">Revenue-Growth.ai</a> · <a href="/insights/">Insights</a></p>
+  </div>
+</InsightLayout>
