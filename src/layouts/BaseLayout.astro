@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import LogoSprite from '../components/LogoSprite.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogType?: string;
+  home?: boolean;
+  jsonLd?: string[];
+  noindex?: boolean;
+}
+const {
+  title,
+  description,
+  canonical,
+  ogTitle = title,
+  ogDescription = description,
+  ogType = 'website',
+  home = false,
+  jsonLd = [],
+  noindex = false,
+} = Astro.props;
+const bookHref = home ? '#book-a-working-session' : 'https://www.revenue-growth.ai/#book-a-working-session';
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="/js/rb2b-consent.js" defer></script>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-6RC6GGV58L"></script>
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-6RC6GGV58L');
+</script>
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+{noindex && <meta name="robots" content="noindex">}
+<meta property="og:title" content={ogTitle}>
+<meta property="og:description" content={ogDescription}>
+<meta property="og:type" content={ogType}>
+<meta property="og:url" content={canonical}>
+<meta property="og:image" content="https://www.revenue-growth.ai/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={ogTitle}>
+<meta name="twitter:description" content={ogDescription}>
+<meta name="twitter:image" content="https://www.revenue-growth.ai/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#09090B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+{jsonLd.map((block) => <script type="application/ld+json" set:html={block} />)}
+<slot name="head" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<LogoSprite />
+<SiteHeader home={home} />
+<main id="main">
+<slot />
+</main>
+<SiteFooter home={home} />
+<div class="sticky-cta band-dark" id="sticky-cta">
+  <a class="btn btn-on-dark" href={bookHref}>Book a working session</a>
+</div>
+<script is:inline>
+/* Mobile menu */
+(function(){
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('mobile-menu');
+  if(!btn || !menu) return;
+  btn.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ menu.classList.remove('open'); btn.setAttribute('aria-expanded','false'); }); });
+})();
+
+/* Sticky mobile CTA: hide while the hero CTA or the final CTA is on screen */
+(function(){
+  var bar = document.getElementById('sticky-cta');
+  if(!bar || !('IntersectionObserver' in window)) return;
+  var targets = [document.querySelector('.hero-actions .btn-on-dark'), document.getElementById('book-a-working-session')].filter(Boolean);
+  var visible = new Set();
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) visible.add(e.target); else visible.delete(e.target); });
+    bar.classList.toggle('hidden', visible.size > 0);
+  }, {threshold:0.1});
+  targets.forEach(function(t){ io.observe(t); });
+})();
+</script>
+<script src="/js/webmcp.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+---
+import InsightLayout from '../../../layouts/InsightLayout.astro';
+
+const jsonLd = ["{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Organization\",\n  \"@id\": \"https://www.revenue-growth.ai/#organization\",\n  \"name\": \"Revenue-Growth.ai\",\n  \"alternateName\": [\"Revenue Growth AI\", \"Revenue-Growth.AI\"],\n  \"url\": \"https://www.revenue-growth.ai/\",\n  \"sameAs\": [\"https://www.linkedin.com/company/revenue-growth-ai/\"]\n}", "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"Article\",\n  \"headline\": \"Fractional AI GTM engineer: a six-month embed, not another tool\",\n  \"about\": {\"@type\": \"Thing\", \"name\": \"fractional AI GTM engineer\"},\n  \"author\": {\"@type\": \"Person\", \"name\": \"Michael Bogart\", \"jobTitle\": \"CEO & Chief Revenue Architect\", \"sameAs\": \"https://www.linkedin.com/in/mdbogart/\"},\n  \"publisher\": {\"@type\": \"Organization\", \"@id\": \"https://www.revenue-growth.ai/#organization\", \"name\": \"Revenue-Growth.ai\", \"url\": \"https://www.revenue-growth.ai\"},\n  \"description\": \"Fractional AI GTM / RevOps engineer for B2B SaaS. Clean the CRM, fix the process, then build agents in your stack. Book a working session.\",\n  \"datePublished\": \"2026-09-14\",\n  \"dateModified\": \"2026-10-06\",\n  \"mainEntityOfPage\": {\"@type\": \"WebPage\", \"@id\": \"https://www.revenue-growth.ai/insights/fractional-ai-gtm-embed/\"}\n}", "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"BreadcrumbList\",\n  \"itemListElement\": [\n    {\"@type\": \"ListItem\", \"position\": 1, \"name\": \"Home\", \"item\": \"https://www.revenue-growth.ai/\"},\n    {\"@type\": \"ListItem\", \"position\": 2, \"name\": \"Insights\", \"item\": \"https://www.revenue-growth.ai/insights/\"},\n    {\"@type\": \"ListItem\", \"position\": 3, \"name\": \"Fractional AI GTM engineer: a six-month embed, not another tool\", \"item\": \"https://www.revenue-growth.ai/insights/fractional-ai-gtm-embed/\"}\n  ]\n}", "{\n  \"@context\": \"https://schema.org\",\n  \"@type\": \"FAQPage\",\n  \"mainEntity\": [\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What is a fractional AI GTM engineer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"An engineer embedded part-time in your revenue team who cleans the CRM, fixes the sales process, and then builds AI agents in your stack. Revenue-Growth.ai does this as a six-month AI GTM / RevOps embed.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What order does the work happen in?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Cleanup, then process, then agents. Agents built on dirty CRM data automate the mess. The order does not change.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"How long does a fractional GTM engagement last?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Revenue-Growth.ai runs a six-month embed. Agents ship on a two-week working rhythm once the data and process are ready, and your team owns everything at handoff.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Do I need to clean up my CRM before deploying AI agents?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Yes. An agent reads whatever is in the CRM. Duplicate accounts, missing owners, and loose stage definitions become wrong drafts at scale. Cleanup comes first.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"Fractional GTM engineer, full-time hire, or agency?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"A fractional embed sits between a full-time systems hire and a DIY agent build: senior work now, owned by your team after. See GTM engineer vs agency vs full-time hire.\"\n      }\n    },\n    {\n      \"@type\": \"Question\",\n      \"name\": \"What's the difference between a RevOps engineer and a GTM engineer?\",\n      \"acceptedAnswer\": {\n        \"@type\": \"Answer\",\n        \"text\": \"Mostly emphasis. RevOps engineers own the CRM and process; GTM engineers own the automation on top. The embed covers both, in that order.\"\n      }\n    }\n  ]\n}"];
+---
+<InsightLayout
+  title={"Fractional AI GTM engineer: 6-month embed"}
+  description={"Fractional AI GTM / RevOps engineer for B2B SaaS. Clean the CRM, fix the process, then build agents in your stack. Book a working session."}
+  canonical={"https://www.revenue-growth.ai/insights/fractional-ai-gtm-embed/"}
+  ogTitle={"Fractional AI GTM engineer: 6-month embed"}
+  ogDescription={"Fractional AI GTM / RevOps engineer for B2B SaaS. Clean the CRM, fix the process, then build agents in your stack. Book a working session."}
+  headline={"Fractional AI GTM engineer: a six-month embed, not another tool"}
+  answerFirst={"A fractional AI GTM engineer is an embedded engineer who fixes your revenue systems before automating them. Revenue-Growth.ai runs a six-month AI GTM / RevOps embed for Series A–C B2B SaaS on Salesforce or HubSpot: clean the CRM data, fix the sales process, then build AI agents in your existing stack. The agents draft. Your people send."}
+  standfirst={"A fractional AI GTM / RevOps embed that fixes the foundation before anyone ships agents."}
+  byline={"Michael Bogart · CEO & Chief Revenue Architect, Revenue-Growth.ai · September 14, 2026"}
+  updated={"October 6, 2026"}
+  updatedIso="2026-10-06"
+  jsonLd={jsonLd}
+>
+  <div class="wrap">
+    <h2>What a fractional GTM engineer ships</h2>
+    <ol>
+      <li><strong>Cleanup</strong> — CRM data you can trust: dedupe, required fields, ownership, stage definitions.</li>
+      <li><strong>Process</strong> — one written revenue process: routing, stage exits, handoffs, forecast rules.</li>
+      <li><strong>Agents</strong> — AI agents built in your stack on a two-week working rhythm. They research and draft. A human hits send.</li>
+    </ol>
+    <p>Our platform is included when it fits better than what you already run. It is not the lead.</p>
+
+    <h2>Embed vs full-time hire</h2>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th scope="col"></th>
+            <th scope="col">6-month embed</th>
+            <th scope="col">Full-time hire</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">What ships first</th>
+            <td>CRM cleanup and a written process, then agents</td>
+            <td>Depends on who you find and when they start</td>
+          </tr>
+          <tr>
+            <th scope="row">Who owns it after</th>
+            <td>Your team, with a handoff</td>
+            <td>The hire, until they leave</td>
+          </tr>
+          <tr>
+            <th scope="row">Where the agents run</th>
+            <td>Your stack; our platform in your AWS account when it fits</td>
+            <td>Your stack</td>
+          </tr>
+          <tr>
+            <th scope="row">Who sends</th>
+            <td>Your people</td>
+            <td>Your people</td>
+          </tr>
+        </tbody>
+      </table></div>
+    </div>
+    <p>Full breakdown: <a href="/insights/gtm-engineer-vs-agency-vs-full-time/">GTM engineer vs agency vs full-time hire</a></p>
+
+    <p>Most Series A–C revenue teams hear the same two pitches.</p>
+    <p>Build it yourself with LangGraph and a weekend warrior. Or hire a full-time systems leader and wait six months while the CRM stays broken.</p>
+    <p>Neither fits most RevOps seats.</p>
+    <p>What’s missing is a third path: a fractional AI GTM / RevOps embed that fixes the foundation before anyone ships agents. That’s the work. Not a seat. Not a demo theater.</p>
+
+    <h2>Who this is for</h2>
+    <p>This is for the VP or Director of Revenue Operations at a Series A–C B2B SaaS company doing roughly $5M–$50M ARR. Salesforce or HubSpot is the system of record. Forecast and pipeline numbers are arguments, not facts. Leadership wants “AI in GTM” and you own the blast radius if it fails.</p>
+    <p>Sometimes the Engineering Lead sits in the room too — the person who can read a Terraform plan and cares where data lives. When the conversation turns to a control plane in your own AWS account, that person matters. Until then, RevOps owns the problem.</p>
+    <p>You’re not looking for another Zapier cookbook. You’re choosing between DIY agent builds, a full-time hire, or something that gets you cleanup and process this quarter.</p>
+
+    <h2>What six months buys</h2>
+    <p>Six-month AI GTM / RevOps embed — cleanup, process, then agents. Platform included when it fits.</p>
+    <p>That’s the default line. It means a sequence, not a catalog of tools.</p>
+
+    <h3>Cleanup</h3>
+    <p>Fields that don’t mean anything. Stages that reps ignore. Ownership that jumps between AE, SDR, and CS with no handoff. Reports that require a human interpreter.</p>
+    <p>Cleanup is boring. It’s also why every agent project dies. You can’t automate a pipeline definition that three people disagree on.</p>
+
+    <h3>Process</h3>
+    <p>Once the data can hold a truth, you fix how work moves. What “qualified” means. Who owns forecast. When a deal advances. What gets logged versus what gets guessed.</p>
+    <p>Process is the difference between a dashboard and an operating system. Agents amplify whatever you have. Garbage process becomes garbage at scale.</p>
+
+    <h3>Agents</h3>
+    <p>Only then. Agents on a clean foundation can score, route, nudge, summarize, and surface risk without inventing reality. Agents on a messy CRM invent fiction faster than your team can catch it.</p>
+
+    <h2>Proof, not a pitch deck</h2>
+    <p>AskNicely — lifted forecasted win rate 18% and doubled qualified pipeline in the same quarter.</p>
+    <p>Same CRM. No magic model. Cleanup and process first. Agents after. That’s the war story. The rest is noise.</p>
+
+    <h2>How this is different</h2>
+    <p>Most vendors lead with a platform or a seat. We don’t.</p>
+    <p>We lead with the embed. We sit with RevOps. We fix what’s broken. When a platform belongs in the picture, it’s included when it fits. When it doesn’t fit, we don’t force it into the pitch.</p>
+    <p>True competitors for this work:</p>
+    <ul>
+      <li>DIY LangGraph / internal build — you own the stack, the maintenance, and the opportunity cost</li>
+      <li>Hiring a full-time systems headcount — right for some orgs, slow for most teams that need cleanup now</li>
+    </ul>
+    <p>A fractional embed sits between those two. You get senior GTM systems work without waiting for a hire and without betting the year on an internal agent framework that never leaves staging.</p>
+
+    <h2>What we don’t do</h2>
+    <p>We don’t lead with a demo request. We don’t pretend a chatbot fixes stage hygiene. We don’t sell AI before the CRM can tell the truth.</p>
+    <p>If your first instinct is to pick a tool before you fix stages and ownership, you’re solving the wrong problem. Tool-first AI stalls. Foundation-first AI compounds.</p>
+
+    <h2>The sharp question</h2>
+    <p>If you’re between a DIY agent build and a full-time systems hire — what’s actually blocking you this quarter: dirty data, broken process, or both?</p>
+
+    <h2>FAQ</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <h3>What is a fractional AI GTM engineer?</h3>
+        <p>An engineer embedded part-time in your revenue team who cleans the CRM, fixes the sales process, and then builds AI agents in your stack. Revenue-Growth.ai does this as a six-month AI GTM / RevOps embed.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What order does the work happen in?</h3>
+        <p>Cleanup, then process, then agents. Agents built on dirty CRM data automate the mess. The order does not change.</p>
+      </div>
+      <div class="faq-item">
+        <h3>How long does a fractional GTM engagement last?</h3>
+        <p>Revenue-Growth.ai runs a six-month embed. Agents ship on a two-week working rhythm once the data and process are ready, and your team owns everything at handoff.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Do I need to clean up my CRM before deploying AI agents?</h3>
+        <p>Yes. An agent reads whatever is in the CRM. Duplicate accounts, missing owners, and loose stage definitions become wrong drafts at scale. Cleanup comes first.</p>
+      </div>
+      <div class="faq-item">
+        <h3>Fractional GTM engineer, full-time hire, or agency?</h3>
+        <p>A fractional embed sits between a full-time systems hire and a DIY agent build: senior work now, owned by your team after. See <a href="/insights/gtm-engineer-vs-agency-vs-full-time/">GTM engineer vs agency vs full-time hire</a>.</p>
+      </div>
+      <div class="faq-item">
+        <h3>What's the difference between a RevOps engineer and a GTM engineer?</h3>
+        <p>Mostly emphasis. RevOps engineers own the CRM and process; GTM engineers own the automation on top. The embed covers both, in that order.</p>
+      </div>
+    </div>
+
+    <p class="related"><a href="/insights/per-task-automation-billing/">Per-task automation billing doesn’t scale</a> · <a href="/insights/grok-bot-for-business/">Grok Bot for business, OpenClaw for enterprise, and Hermes for business</a> · <a href="https://www.revenue-growth.ai/">Revenue-Growth.ai</a> · <a href="/insights/">Insights</a></p>
+  </div>
+</InsightLayout>

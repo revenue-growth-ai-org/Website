@@ -1,0 +1,117 @@
+---
+// Working-session booking form (Formspree). Lives at #book-a-working-session on the homepage.
+// Keeps the #book-demo anchor so older links to /#book-demo still land on the form.
+---
+<section class="book section band-dark" id="book-a-working-session" aria-labelledby="book-title">
+  <span id="book-demo" aria-hidden="true"></span>
+  <div class="container">
+    <div class="book-grid with-form">
+      <div>
+        <p class="eyebrow">Next step</p>
+        <h2 id="book-title">Bring one painful revenue workflow. We'll show you how it would run in your AWS account.</h2>
+        <p class="support">We draft. You approve every send.</p>
+        <p class="support">The first call is a diagnostic of your CRM and process.</p>
+      </div>
+      <form class="session-form" id="sessionForm" action="https://formspree.io/f/xaqgzqpe" method="POST" novalidate>
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" required autocomplete="name">
+        </div>
+        <div class="field">
+          <label for="f-company">Company</label>
+          <input type="text" id="f-company" name="company" required autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-email">Work email</label>
+          <input type="email" id="f-email" name="email" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label for="f-crm">CRM</label>
+          <select id="f-crm" name="crm" required>
+            <option value="" disabled selected>Select one</option>
+            <option>Salesforce</option>
+            <option>HubSpot</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-pain">Where it hurts most</label>
+          <select id="f-pain" name="pain" required>
+            <option value="" disabled selected>Select one</option>
+            <option>CRM data &amp; hygiene</option>
+            <option>Process — qualification, forecasting, routing</option>
+            <option>Automation &amp; agents</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label for="f-comments">Questions / Comments (Optional)</label>
+          <textarea id="f-comments" name="comments" placeholder="Any specific goals or context to share before we chat?"></textarea>
+        </div>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-on-dark" id="sessionSubmit">Book a working session</button>
+        </div>
+        <p class="form-status" id="sessionStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+(function(){
+  var form = document.getElementById('sessionForm');
+  if(!form) return;
+  var submitBtn = document.getElementById('sessionSubmit');
+  var status = document.getElementById('sessionStatus');
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  function setStatus(text, cls){
+    if(!status) return;
+    status.textContent = text;
+    status.className = 'form-status' + (cls ? ' ' + cls : '');
+  }
+  function validate(){
+    var fields = [form.elements.name, form.elements.company, form.elements.email, form.elements.crm, form.elements.pain];
+    for (var i = 0; i < fields.length; i++) {
+      var f = fields[i];
+      if (!f || !String(f.value || '').trim()) return 'Please fill in your name, company, work email, CRM, and where it hurts most.';
+    }
+    if (!EMAIL_RE.test(String(form.elements.email.value).trim())) return 'Please enter a valid work email.';
+    return '';
+  }
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(!submitBtn || submitBtn.disabled) return;
+    var problem = validate();
+    if (problem) { setStatus(problem, 'is-error'); return; }
+    submitBtn.disabled = true;
+    var label = submitBtn.textContent;
+    submitBtn.textContent = 'Sending…';
+    setStatus('Sending your request…', '');
+    fetch('https://formspree.io/f/xaqgzqpe', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    }).then(function(response){
+      if(!response.ok) throw new Error('form');
+      form.reset();
+      setStatus('Got it. I’ll follow up with times for a working session.', 'is-success');
+    }).catch(function(){
+      setStatus('Something went wrong — please try again in a moment.', 'is-error');
+    }).then(function(){
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+    });
+  });
+  function bookHash(){
+    var hsh = location.hash;
+    return hsh === '#book-a-working-session' || hsh === '#book-demo';
+  }
+  function scrollToForm(){
+    if(!bookHash()) return;
+    document.getElementById('book-a-working-session').scrollIntoView({block:'start'});
+  }
+  window.addEventListener('hashchange', scrollToForm);
+  window.addEventListener('load', function(){ scrollToForm(); setTimeout(scrollToForm, 250); });
+})();
+</script>
