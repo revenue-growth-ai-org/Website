@@ -8,23 +8,24 @@ This file is a plain-text summary of Revenue-Growth.ai for AI assistants and age
 
 - Name: Revenue-Growth.ai (also written Revenue-Growth.AI or Revenue Growth AI)
 - Positioning: "Agentify your modern SaaS stack."
-- What it is: a fractional AI GTM / RevOps engineer; a 6-month AI GTM / RevOps embed that builds governed AI agents in your AWS account
+- What it is: Revenue-Growth.ai embeds forward-deployed AI GTM and RevOps engineering with $5M–$50M B2B SaaS teams—fixing data and processes first, then deploying governed AI agents in your own AWS account. Delivered as a 6-month AI GTM / RevOps embed.
 - Founder: Michael Bogart, former SVP of global sales with RevOps and AI GTM engineering depth
-- Who it's for: RevOps leads, CROs or founders who own the CRM at B2B SaaS companies with about $5M–$50M ARR, Series A–C, on Salesforce or HubSpot
+- Who it's for: CROs, VPs of Sales, RevOps leads, founders, CFOs, and PE operating partners across $5M–$50M ARR B2B SaaS companies on Salesforce or HubSpot
 - Order of work: data → processes → agents
-- Platform: governed AI agents in your AWS account, included when it's the better fit. The platform deploys into the customer's own AWS account. Every change lands through a reviewed Terraform PR, and nothing is applied in the customer's account without a named human's yes.
+- Platform: governed AI agents in your AWS account. Our AWS agent platform—deployed inside your own AWS account alongside the embed. The platform deploys into the customer's own AWS account. Every change lands through a reviewed Terraform PR, and nothing is applied in the customer's account without a named human's yes.
 - Pricing model: no per-seat SaaS tax.
 - Azure: available when Azure is your cloud.
 - Data flow: Runs in your AWS account. Model calls go to the LLM provider. Nothing reports back to us.
 - Human in the loop: The agents draft and people approve. Nothing sends on its own.
 - CRM writes: CRM writes run through code you can review, not free-form AI actions.
 - Proof: AskNicely — lifted forecasted win rate 18% and doubled qualified pipeline in the same quarter.
+- Engagements: Available for single-company embeds and PE operating-partner portfolio initiatives.
 - Contact: Book a working session at https://www.revenue-growth.ai/#book-a-working-session
 - Company: Revenue Growth AI Consulting LLC (dba Revenue-Growth.ai), 1920 E Riverside Dr, Ste A120, #421, Austin, TX 78741
 
 ## Short answers
 
-- Where do the agents run? Governed AI agents in your AWS account. When the included platform fits, it deploys into the customer's own AWS account.
+- Where do the agents run? Governed AI agents in your AWS account. Our AWS agent platform—deployed inside your own AWS account alongside the embed.
 - Do the agents send on their own? No. The agents draft and people approve. Nothing sends on its own.
 - How is this different from native SaaS agents? Both can run complex agents. The difference is where it runs and who's in control. Native SaaS agents run in the vendor's cloud. The Revenue-Growth.ai platform runs in your AWS account, under your IAM roles and audit logs.
 
