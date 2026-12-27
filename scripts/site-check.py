@@ -43,6 +43,7 @@ REQUIRED = [
     "sitemap-index.xml",
     "sitemap-0.xml",
     "platform.html",
+    "founder.html",
     "platform/architecture.html",
     "insights/index.html",
 ] + [f"insights/{p}/index.html" for p in POSTS]
@@ -80,6 +81,7 @@ BOT_NAMES = [
 SITEMAP_URLS = [
     "https://www.revenue-growth.ai/",
     "https://www.revenue-growth.ai/platform",
+    "https://www.revenue-growth.ai/founder",
     "https://www.revenue-growth.ai/platform/architecture",
     "https://www.revenue-growth.ai/privacy-policy",
     "https://www.revenue-growth.ai/insights/",

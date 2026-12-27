@@ -4,11 +4,12 @@ import sitemap from '@astrojs/sitemap';
 
 // Accurate <lastmod>: date each page's content last changed.
 const LASTMOD = {
-  'https://www.revenue-growth.ai/': '2026-12-19',
-  'https://www.revenue-growth.ai/platform': '2026-12-19',
-  'https://www.revenue-growth.ai/platform/architecture': '2026-12-19',
+  'https://www.revenue-growth.ai/': '2026-12-26',
+  'https://www.revenue-growth.ai/platform': '2026-12-26',
+  'https://www.revenue-growth.ai/platform/architecture': '2026-12-26',
+  'https://www.revenue-growth.ai/founder': '2026-12-26',
   'https://www.revenue-growth.ai/privacy-policy': '2026-12-19',
-  'https://www.revenue-growth.ai/insights/': '2026-12-19',
+  'https://www.revenue-growth.ai/insights/': '2026-12-26',
   'https://www.revenue-growth.ai/insights/build-vs-buy-ai-agents-revops/': '2026-12-19',
   'https://www.revenue-growth.ai/insights/cuban-custom-revops-embed/': '2026-12-19',
   'https://www.revenue-growth.ai/insights/fractional-ai-gtm-embed/': '2026-12-19',

@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const BOOK = 'https://www.revenue-growth.ai/#book-a-working-session';
+const LINKEDIN = 'https://www.linkedin.com/in/mdbogart/';
+const description = 'Michael Bogart is the Founder & CEO of Revenue-Growth.ai. He is a former SVP of Global Sales with RevOps and AI GTM engineering depth.';
+const jsonLd = [
+  JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': 'https://www.revenue-growth.ai/founder',
+    url: 'https://www.revenue-growth.ai/founder',
+    name: 'Michael Bogart | Revenue-Growth.ai',
+    isPartOf: { '@id': 'https://www.revenue-growth.ai/#website' },
+    mainEntity: {
+      '@type': 'Person',
+      '@id': 'https://www.revenue-growth.ai/#michael-bogart',
+      name: 'Michael Bogart',
+      url: 'https://www.revenue-growth.ai/founder',
+      jobTitle: 'Founder & CEO',
+      description,
+      worksFor: {
+        '@type': 'Organization',
+        '@id': 'https://www.revenue-growth.ai/#organization',
+        name: 'Revenue-Growth.ai',
+        url: 'https://www.revenue-growth.ai/',
+      },
+      memberOf: { '@type': 'Organization', name: 'Pavilion' },
+      sameAs: [LINKEDIN],
+    },
+  }),
+];
+
+const selected = [
+  { slug: 'build-vs-buy-ai-agents-revops', title: 'Build vs buy AI agents for RevOps: the agents are the easy part' },
+  { slug: 'per-task-automation-billing', title: 'Per-task automation billing doesn’t scale' },
+  { slug: 'fractional-ai-gtm-embed', title: 'Fractional AI GTM engineer: 6-month embed' },
+  { slug: 'gtm-engineer-vs-agency-vs-full-time', title: 'GTM engineer vs agency vs full-time hire: who ships what' },
+];
+---
+<BaseLayout
+  title="Michael Bogart | Revenue-Growth.ai"
+  description={description}
+  canonical="https://www.revenue-growth.ai/founder"
+  ogType="profile"
+  jsonLd={jsonLd}
+>
+  <section class="page-hero band-dark" aria-labelledby="founder-h1">
+    <div class="container">
+      <p class="eyebrow">Founder &amp; CEO</p>
+      <h1 id="founder-h1">Michael Bogart</h1>
+      <p class="lead">Founder &amp; CEO, Revenue-Growth.ai · Former SVP of Global Sales</p>
+      <div class="hero-actions">
+        <a href={BOOK} class="btn btn-on-dark">Book a working session</a>
+        <a href={LINKEDIN} class="text-link on-dark" rel="me noopener">LinkedIn →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-light" aria-labelledby="founder-bio">
+    <div class="container">
+      <div class="sec-rail">
+        <div class="rail"><span class="idx">01</span><span>Leadership</span></div>
+        <div class="sec-body founder-content">
+          <h2 id="founder-bio">A revenue operator's approach to AI agents.</h2>
+          <p>{description}</p>
+          <p>He is a member of the Pavilion Executive Steering Committee and an instructor in the Pavilion AI School.</p>
+          <p>Under his leadership, Revenue-Growth.ai treats AI agents as a revenue-operations and governance discipline, not an AI novelty.</p>
+          <dl class="founder-facts">
+            <dt>Sales leadership</dt><dd>Former SVP of Global Sales</dd>
+            <dt>Engineering</dt><dd>RevOps and AI GTM engineering</dd>
+            <dt>Pavilion</dt><dd>Executive Steering Committee member and Pavilion AI School instructor</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark" aria-labelledby="founder-thesis">
+    <div class="container">
+      <div class="sec-rail">
+        <div class="rail"><span class="idx">02</span><span>Approach</span></div>
+        <div class="sec-body founder-content">
+          <h2 id="founder-thesis">The work around the model.</h2>
+          <p>Revenue teams get results from the work around the model, not from a smarter model or another per-seat SaaS add-on. That work starts with clean data and a defined process, then moves to agents: data → processes → agents. The agents draft, and people approve every send.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-light" aria-labelledby="founder-insights">
+    <div class="container">
+      <div class="sec-rail">
+        <div class="rail"><span class="idx">03</span><span>Writing</span></div>
+        <div class="sec-body">
+          <h2 class="section-title" id="founder-insights">Selected Insights</h2>
+          <ul class="founder-insights">
+            {selected.map((post) => (
+              <li><a href={'/insights/' + post.slug + '/'}><span>{post.title}</span><span aria-hidden="true">→</span></a></li>
+            ))}
+          </ul>
+          <p class="more"><a class="text-link" href="/insights/">Read all Insights →</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-dark" aria-labelledby="founder-cta">
+    <div class="container">
+      <div class="cta-band">
+        <div>
+          <h2 id="founder-cta">Start with a working session</h2>
+          <p>Bring one painful revenue workflow. We'll show you how it would run in your AWS account.</p>
+        </div>
+        <a href={BOOK} class="btn btn-on-dark">Book a working session</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
