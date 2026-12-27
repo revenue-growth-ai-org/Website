@@ -9,7 +9,7 @@ const jsonLd = [
     '@type': 'WebPage',
     '@id': 'https://www.revenue-growth.ai/platform',
     url: 'https://www.revenue-growth.ai/platform',
-    name: 'Included Platform | Revenue-Growth.ai',
+    name: 'AWS Agent Platform | Revenue-Growth.ai',
     description: 'Governed AI agents in your AWS account. The multi-agent control plane deployed inside your own AWS account alongside the 6-month AI GTM / RevOps embed.',
     isPartOf: { '@id': 'https://www.revenue-growth.ai/#website' },
     publisher: { '@id': 'https://www.revenue-growth.ai/#organization' },
@@ -17,16 +17,16 @@ const jsonLd = [
 ];
 ---
 <BaseLayout
-  title="Included Platform | Revenue-Growth.ai"
+  title="AWS Agent Platform | Revenue-Growth.ai"
   description={description}
   canonical="https://www.revenue-growth.ai/platform"
   jsonLd={jsonLd}
 >
   <section class="page-hero band-dark" aria-labelledby="platform-h1">
     <div class="container">
-      <p class="eyebrow">Included platform</p>
+      <p class="eyebrow">AWS agent platform</p>
       <h1 id="platform-h1">Governed AI agents in your AWS account.</h1>
-      <p class="lead">Revenue-Growth.ai embeds forward-deployed AI GTM and RevOps engineering through a 6-month AI GTM / RevOps embed — data, processes, then agents. Our AWS agent platform—deployed inside your own AWS account alongside the embed. It is the multi-agent control plane that comes with the embed: it orchestrates drafts, keeps a human on every send, and runs in your own AWS account. It can also be deployed on its own in your AWS account; Azure is available when Azure is your cloud.</p>
+      <p class="lead">Revenue-Growth.ai embeds forward-deployed AI GTM and RevOps engineering through a 6-month AI GTM / RevOps embed—data, processes, then agents. Our AWS agent platform deploys inside your own AWS account alongside the embed: it orchestrates drafts, keeps a human on every send, and runs under your IAM roles and audit trail. Azure is available when Azure is your cloud.</p>
       <p class="lead">Who it’s for, and what six months buys, is the <a href="/insights/fractional-ai-gtm-embed/">fractional AI GTM embed</a>.</p>
       <p class="tagline">The control of DIY. The speed of SaaS. Runs in your AWS account, on your IAM roles, with your audit trail.</p>
       <div class="hero-actions">
@@ -39,13 +39,13 @@ const jsonLd = [
 
   <section class="section band-light" aria-labelledby="platform-what">
     <div class="container">
-      <div class="rail"><span class="idx">01</span><span>Included platform</span></div>
+      <div class="rail"><span class="idx">01</span><span>AWS agent platform</span></div>
       <div class="prose">
         <h2 id="platform-what">What the platform is — and isn’t.</h2>
-        <p>Expertise-led. Our AWS agent platform—deployed inside your own AWS account alongside the embed — or available as a standalone deploy in your AWS account (Azure when Azure is your cloud).</p>
+        <p>Our AWS agent platform is core architecture delivered alongside the embed. We deploy it in your own AWS account, or on Azure when Azure is your cloud.</p>
       </div>
       <div class="card-grid">
-        <div class="card"><span class="n">01</span><h3>Our AWS agent platform—deployed inside your own AWS account alongside the embed. Also available standalone.</h3><p>Rides along with the embed when your stack alone isn’t enough, or deploys on its own in your cloud.</p></div>
+        <div class="card"><span class="n">01</span><h3>Core architecture alongside the embed</h3><p>Built for teams whose GTM workflows need governed multi-agent execution in their own cloud, not another per-seat SaaS add-on.</p></div>
         <div class="card"><span class="n">02</span><h3>Deploys in the customer’s AWS account.</h3><p>Your cloud, your IAM roles, your audit trail. Azure is available when Azure is your cloud.</p></div>
         <div class="card"><span class="n">03</span><h3>Client stack first.</h3><p>CRM, marketing automation, enrichment, and orchestration — Salesforce or HubSpot and the tools you already run.</p></div>
         <div class="card"><span class="n">04</span><h3>Human in the loop on send: we draft; they approve.</h3><p>Agents draft. Operators approve every outbound — no auto-send.</p></div>
@@ -57,9 +57,9 @@ const jsonLd = [
     <div class="container">
       <div class="rail"><span class="idx">02</span><span>Platform Operator MCP</span></div>
       <div class="prose">
-        <h2 id="platform-operator">Human-gated control over the included platform.</h2>
-        <p>A thin operator control plane for Claude Desktop and Claude Code. It plans and manages the included RG Agent Platform in your AWS account by wrapping our existing ops scripts. You confirm every apply and destroy — plan first, never auto-apply.</p>
-        <p>Our AWS agent platform—deployed inside your own AWS account alongside the embed — or as a standalone deploy in your AWS account. Every change lands through a reviewed Terraform PR, and nothing is applied in your account without a named human’s yes.</p>
+        <h2 id="platform-operator">Human-gated control over the AWS agent platform.</h2>
+        <p>A thin operator control plane for Claude Desktop and Claude Code. It plans and manages our AWS agent platform in your AWS account by wrapping our existing ops scripts. You confirm every apply and destroy — plan first, never auto-apply.</p>
+        <p>Our AWS agent platform deploys inside your own AWS account alongside the embed. Every change lands through a reviewed Terraform PR, and nothing is applied in your account without a named human’s yes.</p>
         <p class="more-links"><a href={BOOK} class="btn btn-on-light">Book a working session</a></p>
       </div>
     </div>
@@ -67,13 +67,13 @@ const jsonLd = [
 
   <section class="section band-light" aria-labelledby="platform-fits">
     <div class="container">
-      <div class="rail"><span class="idx">03</span><span>When it fits</span></div>
+      <div class="rail"><span class="idx">03</span><span>Your stack and your cloud</span></div>
       <div class="prose">
-        <h2 id="platform-fits">Client stack first. Platform only when automation needs more.</h2>
+        <h2 id="platform-fits">Your existing GTM stack, operated from your AWS account.</h2>
       </div>
       <div class="card-grid">
-        <div class="card"><h3>Stay in your tools</h3><p>Most embeds ship agents and workflows inside Salesforce or HubSpot plus the stack you already run. No new product to log into.</p></div>
-        <div class="card"><h3>Bring the platform</h3><p>When automation needs infrastructure beyond the client’s existing stack, we include the platform in their cloud — their AWS account, or Azure when Azure is their cloud.</p></div>
+        <div class="card"><h3>Your existing GTM stack</h3><p>We work in the tools your revenue team already uses, including Salesforce or HubSpot, Clay, Apollo and the rest. Your team keeps working in those systems.</p></div>
+        <div class="card"><h3>Your AWS trust boundary</h3><p>Our AWS agent platform runs the agents inside your own AWS account, under your IAM roles and audit trail. Agents draft work for your existing stack, and your people approve every send.</p></div>
       </div>
       <p class="more-links"><a href="/platform/architecture" class="text-link">Read the AWS trust-boundary architecture →</a></p>
     </div>
